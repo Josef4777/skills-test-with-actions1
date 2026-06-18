@@ -34,6 +34,16 @@ def test_area_of_circle_zero_radius():
     assert result == 0
 
 
+def test_area_of_circle_negative_radius():
+    """Test with a negative radius."""
+    # Arrange
+    radius = -1
+
+    # Act & Assert
+    with pytest.raises(ValueError, match="Radius cannot be negative"):
+        area_of_circle(radius)
+
+
 def test_get_nth_fibonacci_zero():
     """Test with n=0."""
     # Arrange
@@ -58,13 +68,27 @@ def test_get_nth_fibonacci_one():
     assert result == 1
 
 
-# def test_get_nth_fibonacci_ten():
-#     """Test with n=10."""
-#     # Arrange
-#     n = 10
+def test_get_nth_fibonacci_negative_n():
+    """Test with negative n."""
+    # Arrange
+    n = -1
 
-#     # Act
-#     result = get_nth_fibonacci(n)
+    # Act & Assert
+    with pytest.raises(ValueError, match="n cannot be negative"):
+        get_nth_fibonacci(n)
 
-#     # Assert
-#     assert result == 89
+
+@pytest.mark.parametrize("n,expected", [
+    (2, 1),
+    (3, 2),
+    (4, 3),
+    (5, 5),
+    (10, 55),
+])
+def test_get_nth_fibonacci_sequence(n, expected):
+    """Test Fibonacci sequence with various values."""
+    # Act
+    result = get_nth_fibonacci(n)
+
+    # Assert
+    assert result == expected
